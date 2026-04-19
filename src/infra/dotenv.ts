@@ -17,4 +17,12 @@ export function loadDotEnv(opts?: { quiet?: boolean }) {
   if (!fs.existsSync(globalEnvPath)) return;
 
   dotenv.config({ quiet, path: globalEnvPath, override: false });
+
+  const envUser = String(process.env.CLAWDBOT_ENV_USER ?? "").trim();
+  if (!envUser) return;
+  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(envUser)) return;
+
+  const scopedEnvPath = path.join(resolveConfigDir(process.env), `.env.${envUser}`);
+  if (!fs.existsSync(scopedEnvPath)) return;
+  dotenv.config({ quiet, path: scopedEnvPath, override: false });
 }
