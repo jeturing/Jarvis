@@ -178,7 +178,7 @@ export async function refreshActiveTab(host: SettingsHost) {
       !host.chatHasAutoScrolled,
     );
   }
-  if (host.tab === "config") {
+  if (host.tab === "config" || host.tab === "security") {
     await loadConfigSchema(host as unknown as MoltbotApp);
     await loadConfig(host as unknown as MoltbotApp);
   }

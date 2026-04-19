@@ -41,6 +41,7 @@ import { renderLogs } from "./views/logs";
 import { renderNodes } from "./views/nodes";
 import { renderOverview } from "./views/overview";
 import { renderSessions } from "./views/sessions";
+import { renderSecurity } from "./views/security";
 import { renderExecApprovalPrompt } from "./views/exec-approval";
 import { renderGatewayUrlConfirmation } from "./views/gateway-url-confirmation";
 import { renderLogin } from "./views/login";
@@ -588,6 +589,20 @@ export function renderApp(state: AppViewState) {
               onSave: () => saveConfig(state),
               onApply: () => applyConfig(state),
               onUpdate: () => runUpdate(state),
+            })
+          : nothing}
+
+        ${state.tab === "security"
+          ? renderSecurity({
+              connected: state.connected,
+              loading: state.configLoading,
+              saving: state.configSaving,
+              applying: state.configApplying,
+              schemaLoading: state.configSchemaLoading,
+              onReload: () => loadConfig(state),
+              onSave: () => saveConfig(state),
+              onApply: () => applyConfig(state),
+              onPatch: (path, value) => updateConfigFormValue(state, path, value),
             })
           : nothing}
 

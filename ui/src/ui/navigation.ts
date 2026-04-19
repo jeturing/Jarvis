@@ -7,7 +7,7 @@ export const TAB_GROUPS = [
     tabs: ["overview", "channels", "instances", "sessions", "cron"],
   },
   { label: "Agent", tabs: ["skills", "nodes", "dashboard"] },
-  { label: "Settings", tabs: ["config", "debug", "logs"] },
+  { label: "Settings", tabs: ["config", "security", "debug", "logs"] },
 ] as const;
 
 export type Tab =
@@ -21,6 +21,7 @@ export type Tab =
   | "dashboard"
   | "chat"
   | "config"
+  | "security"
   | "debug"
   | "logs";
 
@@ -35,6 +36,7 @@ const TAB_PATHS: Record<Tab, string> = {
   dashboard: "/dashboard",
   chat: "/chat",
   config: "/config",
+  security: "/security",
   debug: "/debug",
   logs: "/logs",
 };
@@ -124,6 +126,8 @@ export function iconForTab(tab: Tab): IconName {
       return "wrench";
     case "config":
       return "settings";
+    case "security":
+      return "shield";
     case "debug":
       return "bug";
     case "logs":
@@ -155,6 +159,8 @@ export function titleForTab(tab: Tab) {
       return "Chat";
     case "config":
       return "Config";
+    case "security":
+      return "Security";
     case "debug":
       return "Debug";
     case "logs":
@@ -186,6 +192,8 @@ export function subtitleForTab(tab: Tab) {
       return "Direct gateway chat session for quick interventions.";
     case "config":
       return "Edit ~/.clawdbot/moltbot.json safely.";
+    case "security":
+      return "Feature flags, kill switch, and Telegram authorization controls.";
     case "debug":
       return "Gateway snapshots, events, and manual RPC calls.";
     case "logs":
